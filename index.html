@@ -2,61 +2,41 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroFuturo - Agrinho 2026</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Salve a Plantação</title>
 </head>
 <body>
+    <h1>🌱 Salve a Plantação</h1>
 
-    <header>
-        <h1>AgroFuturo</h1>
-        <p>Agro forte, futuro sustentável</p>
-    </header>
+    <p>Pontos: <span id="pontos">0</span></p>
 
-    <main>
-        <section>
-            <h2>O que é?</h2>
-            <p>
-                A agricultura sustentável busca produzir alimentos de qualidade
-                utilizando os recursos naturais de forma responsável,
-                preservando o meio ambiente para as futuras gerações.
-            </p>
-        </section>
+    <button onclick="ganharPonto()">💧 Regar a plantação</button>
+    <button onclick="perderPonto()">🐛 Usar pesticida em excesso</button>
 
-        <section>
-            <h2>Tecnologia no Campo</h2>
-            <ul>
-                <li>Drones para monitorar plantações.</li>
-                <li>Sensores para economizar água.</li>
-                <li>Máquinas mais eficientes.</li>
-            </ul>
-        </section>
+    <p id="mensagem"></p>
 
-        <section>
-            <h2>Dicas Sustentáveis</h2>
-            <ul>
-                <li>Evite o desperdício de água.</li>
-                <li>Proteja o solo e as nascentes.</li>
-                <li>Descarte resíduos corretamente.</li>
-            </ul>
-        </section>
+    <script>
+        let pontos = 0;
 
-        <section>
-            <h2>Quiz</h2>
-            <p>Qual tecnologia ajuda a monitorar plantações?</p>
+        function ganharPonto() {
+            pontos++;
+            atualizar();
+        }
 
-            <button onclick="responder('errado')">Trator</button>
-            <button onclick="responder('certo')">Drone</button>
-            <button onclick="responder('errado')">Bicicleta</button>
+        function perderPonto() {
+            pontos--;
+            atualizar();
+        }
 
-            <p id="resultado"></p>
-        </section>
-    </main>
+        function atualizar() {
+            document.getElementById("pontos").textContent = pontos;
 
-    <footer>
-        <p>Projeto desenvolvido para o Concurso Agrinho Alura 2026.</p>
-    </footer>
-
-    <script src="script.js"></script>
+            if (pontos >= 5) {
+                document.getElementById("mensagem").textContent =
+                    "Parabéns! Você salvou a plantação! 🌿";
+            } else {
+                document.getElementById("mensagem").textContent = "";
+            }
+        }
+    </script>
 </body>
 </html>
