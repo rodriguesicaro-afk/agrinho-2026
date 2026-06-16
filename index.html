@@ -2,41 +2,211 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Salve a Plantação</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Agro Sustentável</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #dff5d8;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        #pontos {
+            font-size: 24px;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+        #pergunta {
+            font-size: 22px;
+            margin: 30px 0;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #reiniciar {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>🌱 Salve a Plantação</h1>
 
-    <p>Pontos: <span id="pontos">0</span></p>
+<div class="container">
 
-    <button onclick="ganharPonto()">💧 Regar a plantação</button>
-    <button onclick="perderPonto()">🐛 Usar pesticida em excesso</button>
+    <h1>🌱 Missão Agro Sustentável 🌱</h1>
+
+    <p>
+        Tome decisões para cuidar da fazenda e do meio ambiente.
+    </p>
+
+    <p>Pontuação: <span id="pontos">0</span></p>
+
+    <div id="pergunta"></div>
+
+    <button id="opcao1"></button>
+    <button id="opcao2"></button>
 
     <p id="mensagem"></p>
 
-    <script>
-        let pontos = 0;
+    <button id="reiniciar" onclick="reiniciarJogo()">
+        🔄 Jogar novamente
+    </button>
 
-        function ganharPonto() {
-            pontos++;
-            atualizar();
-        }
+</div>
 
-        function perderPonto() {
-            pontos--;
-            atualizar();
-        }
+<script>
+const perguntas = [
+    {
+        pergunta: "🐛 Uma praga apareceu na plantação. O que fazer?",
+        opcoes: [
+            { texto: "Usar pesticidas em excesso", pontos: -2 },
+            { texto: "Usar controle biológico", pontos: 2 }
+        ]
+    },
+    {
+        pergunta: "💧 O consumo de água aumentou. O que fazer?",
+        opcoes: [
+            { texto: "Instalar irrigação inteligente", pontos: 2 },
+            { texto: "Continuar desperdiçando água", pontos: -2 }
+        ]
+    },
+    {
+        pergunta: "♻️ Há muito lixo na fazenda.",
+        opcoes: [
+            { texto: "Separar e reciclar", pontos: 2 },
+            { texto: "Jogar tudo no rio", pontos: -3 }
+        ]
+    },
+    {
+        pergunta: "🌳 Uma área foi desmatada.",
+        opcoes: [
+            { texto: "Plantar novas árvores", pontos: 3 },
+            { texto: "Ignorar o problema", pontos: -2 }
+        ]
+    }
+];
 
-        function atualizar() {
-            document.getElementById("pontos").textContent = pontos;
+let indice = 0;
+let pontos = 0;
 
-            if (pontos >= 5) {
-                document.getElementById("mensagem").textContent =
-                    "Parabéns! Você salvou a plantação! 🌿";
-            } else {
-                document.getElementById("mensagem").textContent = "";
-            }
-        }
-    </script>
+function mostrarPergunta() {
+    if (indice >= perguntas.length) {
+        finalizarJogo();
+        return;
+    }
+
+    const atual = perguntas[indice];
+
+    document.getElementById("pergunta").textContent = atual.pergunta;
+
+    document.getElementById("opcao1").textContent =
+        atual.opcoes[0].texto;
+
+    document.getElementById("opcao2").textContent =
+        atual.opcoes[1].texto;
+
+    document.getElementById("opcao1").onclick = function() {
+        responder(0);
+    };
+
+    document.getElementById("opcao2").onclick = function() {
+        responder(1);
+    };
+}
+
+function responder(opcao) {
+    pontos += perguntas[indice].opcoes[opcao].pontos;
+
+    if (pontos < 0) {
+        pontos = 0;
+    }
+
+    document.getElementById("pontos").textContent = pontos;
+
+    indice++;
+
+    mostrarPergunta();
+}
+
+function finalizarJogo() {
+    document.getElementById("pergunta").textContent =
+        "🎮 Fim do jogo!";
+
+    document.getElementById("opcao1").style.display = "none";
+    document.getElementById("opcao2").style.display = "none";
+
+    let resultado = "";
+
+    if (pontos >= 8) {
+        resultado =
+            "🌳 Parabéns! Sua fazenda é um exemplo de sustentabilidade!";
+    } else if (pontos >= 4) {
+        resultado =
+            "🌿 Bom trabalho! Mas ainda há espaço para melhorar.";
+    } else {
+        resultado =
+            "🌱 Sua fazenda precisa de decisões mais sustentáveis.";
+    }
+
+    document.getElementById("mensagem").textContent = resultado;
+
+    document.getElementById("reiniciar").style.display = "block";
+}
+
+function reiniciarJogo() {
+    indice = 0;
+    pontos = 0;
+
+    document.getElementById("pontos").textContent = pontos;
+    document.getElementById("mensagem").textContent = "";
+
+    document.getElementById("opcao1").style.display = "block";
+    document.getElementById("opcao2").style.display = "block";
+
+    document.getElementById("reiniciar").style.display = "none";
+
+    mostrarPergunta();
+}
+
+mostrarPergunta();
+</script>
+
 </body>
 </html>
